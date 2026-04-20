@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Marks - Student Portal{% endblock %}
+
+{% block content %}
+<h1>Academic Performance</h1>
+<p style="margin-bottom: 2rem;">View your latest examination marks.</p>
+
+<div class="glass-card">
+    <h2>Subject Details</h2>
+    <div class="table-container" style="margin-top: 1rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Exam Type</th>
+                    <th>Marks Obtained</th>
+                    <th>Total Marks</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mark in records %}
+                <tr>
+                    <td>{{ mark.subject_code }}</td>
+                    <td>{{ mark.subject_name }}</td>
+                    <td>{{ mark.exam_type }}</td>
+                    <td>{{ mark.marks_obtained }}</td>
+                    <td>{{ mark.total_marks }}</td>
+                    <td class="attendance-val">
+                        {% set pct = (mark.marks_obtained / mark.total_marks * 100) | round(2) %}
+                        {{ pct }}%
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center;">No records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

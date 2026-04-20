@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance - Student Portal{% endblock %}
+
+{% block content %}
+<h1>Attendance Record</h1>
+<p style="margin-bottom: 2rem;">Track your presence and overview your standing below.</p>
+
+<div class="dashboard-grid">
+    {% for row in summary %}
+    <div class="glass-card stat-card">
+        <h3>{{ row.subject_name }}</h3>
+        {% set pct = (row.present / row.total * 100) | round(2) if row.total else 0 %}
+        <div class="stat-value" style="font-size: 2rem; color: {% if pct < 75 %}var(--danger){% else %}var(--primary){% endif %};">
+            {{ pct }}%
+        </div>
+        <p>{{ row.present }} / {{ row.total }} Classes</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="glass-card">
+    <h2>Daily Logs</h2>
+    <div class="table-container" style="margin-top: 1rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in records %}
+                <tr>
+                    <td>{{ log.date }}</td>
+                    <td>{{ log.subject_code }}</td>
+                    <td>{{ log.subject_name }}</td>
+                    <td>
+                        {% if log.status == 'present' %}
+                            <span class="badge badge-present">Present</span>
+                        {% else %}
+                            <span class="badge badge-absent">Absent</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center;">No records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

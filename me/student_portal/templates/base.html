@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Premium Student Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% if session.get('user_id') %}
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="nav-brand">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="V Logo">
+            Student Portal
+        </a>
+        <div class="nav-links">
+            {% if session.get('role') == 'student' %}
+                <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+                <a href="{{ url_for('attendance') }}" class="{% if request.endpoint == 'attendance' %}active{% endif %}">Attendance</a>
+                <a href="{{ url_for('marks') }}" class="{% if request.endpoint == 'marks' %}active{% endif %}">Marks</a>
+                <a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' %}active{% endif %}">Projects</a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+                <a href="{{ url_for('admin_projects') }}" class="{% if request.endpoint == 'admin_projects' %}active{% endif %}">Manage Projects</a>
+            {% endif %}
+            <button id="darkModeToggle" class="btn-toggle">🌙</button>
+            <a href="{{ url_for('logout') }}" class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto;">Logout</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container">
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

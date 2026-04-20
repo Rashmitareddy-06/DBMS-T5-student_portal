@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Student Portal{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1>Welcome, {{ session.get('full_name') }}!</h1>
+        <p>{{ stats.user.department }} | Year {{ stats.user.year }} | Section {{ stats.user.section }}</p>
+    </div>
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="V Logo" style="height: 60px; border-radius: 50%; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);">
+</div>
+
+<div class="dashboard-grid">
+    <div class="glass-card stat-card">
+        <h3>Overall Attendance</h3>
+        <div class="stat-value">{{ stats.attendance }}%</div>
+        <p>Target: 75.0%</p>
+    </div>
+    
+    <div class="glass-card stat-card">
+        <h3>Average Marks</h3>
+        <div class="stat-value">{{ stats.avg_marks }}%</div>
+        <p>Across all subjects</p>
+    </div>
+    
+    <div class="glass-card stat-card">
+        <h3>Enrolled Subjects</h3>
+        <div class="stat-value">{{ stats.total_subjects }}</div>
+        <p>Current Semester</p>
+    </div>
+</div>
+
+<div class="glass-card">
+    <h2>Academic Summary</h2>
+    <p>Your academic standing is currently in good condition. Keep up the good work and ensure your attendance remains above the required threshold.</p>
+    <br>
+    <a href="{{ url_for('attendance') }}" class="btn btn-primary" style="width: auto;">View Detailed Report</a>
+</div>
+{% endblock %}

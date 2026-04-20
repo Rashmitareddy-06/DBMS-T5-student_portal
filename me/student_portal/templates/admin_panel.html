@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Projects - Admin Portal{% endblock %}
+
+{% block content %}
+<h1>Student Projects Repository</h1>
+<p style="margin-bottom: 2rem;">Overview of all projects submitted by students across all departments.</p>
+
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>All Submissions</h2>
+        <input type="text" id="projectSearch" class="form-control" placeholder="Search by student, title..." style="max-width: 300px;">
+    </div>
+    
+    <div class="table-container">
+        <table id="projectsTable">
+            <thead>
+                <tr>
+                    <th>Student Info</th>
+                    <th>Project Details</th>
+                    <th>Category</th>
+                    <th>Date Uploaded</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in projects %}
+                <tr>
+                    <td>
+                        <strong>{{ p.full_name }}</strong><br>
+                        <small style="color: var(--text-muted);">ID: {{ p.student_id }} | {{ p.department }}</small>
+                    </td>
+                    <td>
+                        <strong>{{ p.title }}</strong><br>
+                        <small style="color: var(--text-muted);">{{ p.description[:80] }}...</small>
+                    </td>
+                    <td><span class="badge" style="background: rgba(79, 70, 229, 0.1); color: var(--primary);">{{ p.category }}</span></td>
+                    <td>{{ p.uploaded_at }}</td>
+                    <td>
+                        <a href="{{ url_for('download_file', name=p.filename) }}" class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto; font-size: 0.875rem;">Download</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center;">No projects have been uploaded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('projectSearch');
+    const tableRows = document.querySelectorAll('#projectsTable tbody tr');
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', (e) => {
+            const query = e.target.value.toLowerCase();
+            tableRows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+    }
+});
+</script>
+{% endblock %}
